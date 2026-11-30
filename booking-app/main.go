@@ -18,10 +18,18 @@ func main() {
 	var userTickets uint8
 
 	fmt.Print("Enter your username: ")
-	fmt.Scan(&userName)
+	_, err := fmt.Scan(&userName)
+	if err != nil {
+		fmt.Println("Error reading username:", err)
+		return
+	}
 
 	fmt.Print("Enter the number of tickets you want to book:")
-	fmt.Scan(&userTickets)
+	_, err = fmt.Scan(&userTickets)
+	if err != nil {
+		fmt.Println("Error reading user tickets:", err)
+		return
+	}
 
 	fmt.Printf("User %v booked %v tickets", userName, userTickets)
 }
