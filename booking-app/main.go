@@ -20,6 +20,9 @@ func main() {
 	var email string
 	var userTickets uint8
 
+	//Declaring an array
+	var bookings [100]string
+
 	fmt.Print("Enter your username: ")
 	_, err := fmt.Scan(&userName)
 	if err != nil {
@@ -56,6 +59,13 @@ func main() {
 	}
 
 	remainingTickets = remainingTickets - userTickets
+
+	bookings[0] = firstName + " " + lastName
+
+	fmt.Printf("The whole array: %v\n", bookings)
+	fmt.Printf("The first value of array: %v\n", bookings[0])
+	fmt.Printf("Array type is: %T\n", bookings)
+	fmt.Printf("Array lenght: %v\n", len(bookings))
 
 	//fmt.Printf("User %v booked %v tickets", userName, userTickets)
 	fmt.Printf("Thank you %v for booking %v tickets. You will receive a confirmation email at %v \n", firstName, userTickets, email)
