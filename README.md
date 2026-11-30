@@ -1,1 +1,107 @@
-# go-lang
+# Learning Go
+
+A growing set of notes and examples from my day-to-day journey learning Go. The `booking-app/` directory contains the practice application used in these examples.
+
+## Table of Contents
+
+- [Getting Started](#getting-started)
+- [Learning Notes](#learning-notes)
+  - [Printing and Message Formatting](#printing-and-message-formatting)
+  - [Data Types](#data-types)
+  - [Variables and Constants](#variables-and-constants)
+  - [Reading Console Input](#reading-console-input)
+
+## Getting Started
+
+Run the booking app from its module directory:
+
+```sh
+cd booking-app
+go run .
+```
+
+## Learning Notes
+
+### Printing and Message Formatting
+
+`fmt.Println` prints values separated by spaces and adds a newline:
+
+```go
+fmt.Println("Welcome to our", conferenceName, "booking application")
+fmt.Println("We have a total of", conferenceTickets, "tickets available.")
+fmt.Println("Book your tickets here")
+```
+
+`fmt.Printf` formats text using verbs such as `%v` (the value) and `%T` (the value's Go type):
+
+```go
+fmt.Printf("Welcome to %v booking application\n", conferenceName)
+fmt.Printf("We have a total of %v tickets and %v are still available.\n",
+    conferenceTickets, remainingTickets)
+fmt.Printf("conferenceTickets has type %T\n", conferenceTickets)
+```
+
+### Data Types
+
+Go's integer types have fixed-width variants as well as `int` and `uint`, whose widths depend on the target architecture.
+
+| Type | Description | Range |
+| --- | --- | --- |
+| `int8` | 8-bit signed integer | -128 to 127 |
+| `int16` | 16-bit signed integer | -32,768 to 32,767 |
+| `int32` | 32-bit signed integer | -2,147,483,648 to 2,147,483,647 |
+| `int64` | 64-bit signed integer | -9,223,372,036,854,775,808 to 9,223,372,036,854,775,807 |
+| `uint8` | 8-bit unsigned integer | 0 to 255 |
+| `uint16` | 16-bit unsigned integer | 0 to 65,535 |
+| `uint32` | 32-bit unsigned integer | 0 to 4,294,967,295 |
+| `uint64` | 64-bit unsigned integer | 0 to 18,446,744,073,709,551,615 |
+
+Unsigned integers cannot represent negative values. Choose a type based on the values and operations needed; for general-purpose whole numbers, `int` is commonly used.
+
+Go also provides two floating-point types:
+
+| Type | Description |
+| --- | --- |
+| `float32` | 32-bit floating-point number |
+| `float64` | 64-bit floating-point number; the default type for floating-point literals |
+
+Floating-point values can represent fractional numbers, but their binary representation may introduce rounding differences.
+
+### Variables and Constants
+
+Use `var` to declare a variable with an explicit type, with or without an initial value:
+
+```go
+var conferenceName string = "Go Conference"
+var conferenceTickets int = 100
+var remainingTickets uint8 = 100
+```
+
+Inside a function, `:=` declares and initializes a variable while letting Go infer its type:
+
+```go
+conferenceName := "Go Conference"
+```
+
+The short declaration syntax cannot declare constants. Use `const` instead:
+
+```go
+const conferenceTickets = 100
+```
+
+### Reading Console Input
+
+`fmt.Scan` reads whitespace-separated input into the variables whose addresses you pass to it:
+
+```go
+var userName string
+var userTickets uint8
+
+fmt.Print("Enter your username: ")
+fmt.Scan(&userName)
+
+fmt.Print("Enter the number of tickets you want to book: ")
+fmt.Scan(&userTickets)
+```
+
+For robust input handling, check the error returned by `fmt.Scan`.
