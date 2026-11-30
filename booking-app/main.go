@@ -15,12 +15,36 @@ func main() {
 
 	//User Inputs
 	var userName string
+	var firstName string
+	var lastName string
+	var email string
 	var userTickets uint8
 
 	fmt.Print("Enter your username: ")
 	_, err := fmt.Scan(&userName)
 	if err != nil {
 		fmt.Println("Error reading username:", err)
+		return
+	}
+
+	fmt.Print("Enter your firstname: ")
+	_, err = fmt.Scan(&firstName)
+	if err != nil {
+		fmt.Println("Error reading firstname:", err)
+		return
+	}
+
+	fmt.Print("Enter your lastname: ")
+	_, err = fmt.Scan(&lastName)
+	if err != nil {
+		fmt.Println("Error reading lastname:", err)
+		return
+	}
+
+	fmt.Print("Enter your email: ")
+	_, err = fmt.Scan(&email)
+	if err != nil {
+		fmt.Println("Error reading email:", err)
 		return
 	}
 
@@ -31,5 +55,9 @@ func main() {
 		return
 	}
 
-	fmt.Printf("User %v booked %v tickets", userName, userTickets)
+	remainingTickets = remainingTickets - userTickets
+
+	//fmt.Printf("User %v booked %v tickets", userName, userTickets)
+	fmt.Printf("Thank you %v for booking %v tickets. You will receive a confirmation email at %v \n", firstName, userTickets, email)
+	fmt.Printf("Remaining tickets available for conferance %v is: %v", conferenceName, remainingTickets)
 }
