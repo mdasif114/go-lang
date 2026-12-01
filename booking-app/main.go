@@ -86,12 +86,7 @@ func main() {
 			fmt.Printf("Thank you %v for booking %v tickets. You will receive a confirmation email at %v \n", firstName, userTickets, email)
 			fmt.Printf("Remaining tickets available for conferance %v is: %v `\n", conferenceName, remainingTickets)
 
-			firstNames := []string{}
-			for _, booking := range bookings {
-				var names = strings.Fields(booking) //after splitting the string using Fields, names is an array of strings. The first name is the first element of the array, which can be accessed using names[0].
-				firstNames = append(firstNames, names[0])
-			}
-			fmt.Printf("The first names of booking are: %v \n", firstNames)
+			printFirstNames(bookings)
 
 			// This block of code will end infinite loop when remaining tickets are 0. It will print a message and break the loop.
 			if remainingTickets == 0 {
@@ -121,7 +116,16 @@ func main() {
 	}
 }
 
-func greetUsers(conferenceName string, conferenceTickets uint8, remainingTickets uint8) {
+func printFirstNames(bookings []string) {
+	firstNames := []string{}
+	for _, booking := range bookings {
+		var names = strings.Fields(booking) //after splitting the string using Fields, names is an array of strings. The first name is the first element of the array, which can be accessed using names[0].
+		firstNames = append(firstNames, names[0])
+	}
+	fmt.Printf("The first names of booking are: %v \n", firstNames)
+}
+
+func greetUsers(conferenceName string, conferenceTickets int, remainingTickets uint8) {
 	fmt.Printf("Welcome to %v booking application\n", conferenceName)
 	fmt.Printf("We have a total of %v tickets and %v are still available.\n",
 		conferenceTickets, remainingTickets)
