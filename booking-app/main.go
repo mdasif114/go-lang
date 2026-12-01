@@ -59,7 +59,7 @@ func main() {
 
 		if userTickets > remainingTickets {
 			fmt.Println("We have only", remainingTickets, "tickets left. You have exceeded the number of tickets.")
-			break //this will break the loop and end the program if user tries to book more tickets than available.
+			continue // this will skip the rest of the loop and start a new iteration
 		}
 
 		remainingTickets = remainingTickets - userTickets
