@@ -21,7 +21,14 @@ func main() {
 	var userTickets uint8
 
 	//Declaring an array
-	var bookings [100]string
+	//var bookings [100]string
+
+	//Dynamic list declaration using slice
+	var bookings []string
+
+	//alternative way to declare slice
+	//bookings := []string{}
+	//var bookings = []string{}
 
 	fmt.Print("Enter your username: ")
 	_, err := fmt.Scan(&userName)
@@ -60,12 +67,18 @@ func main() {
 
 	remainingTickets = remainingTickets - userTickets
 
-	bookings[0] = firstName + " " + lastName
+	//bookings[0] = firstName + " " + lastName
+
+	// Using append to add the booking to the slice
+	bookings = append(bookings, firstName+" "+lastName)
 
 	fmt.Printf("The whole array: %v\n", bookings)
 	fmt.Printf("The first value of array: %v\n", bookings[0])
-	fmt.Printf("Array type is: %T\n", bookings)
-	fmt.Printf("Array lenght: %v\n", len(bookings))
+	//fmt.Printf("Array type is: %T\n", bookings)
+	//fmt.Printf("Array lenght: %v\n", len(bookings))
+
+	fmt.Printf("Slice type is: %T\n", bookings)
+	fmt.Printf("Slice lenght: %v\n", len(bookings))
 
 	//fmt.Printf("User %v booked %v tickets", userName, userTickets)
 	fmt.Printf("Thank you %v for booking %v tickets. You will receive a confirmation email at %v \n", firstName, userTickets, email)
