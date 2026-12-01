@@ -11,9 +11,7 @@ func main() {
 	var remainingTickets uint8 = 3
 	var bookings []string
 
-	fmt.Printf("Welcome to %v booking application\n", conferenceName)
-	fmt.Printf("We have a total of %v tickets and %v are still available.\n", conferenceTickets, remainingTickets)
-	fmt.Println("Book your tickets here")
+	greetUsers(conferenceName, conferenceTickets, remainingTickets)
 
 	for {
 		var userName string
@@ -105,6 +103,27 @@ func main() {
 			fmt.Println("We have only", remainingTickets, "tickets left. You have exceeded the number of tickets.")
 			continue // this will skip the rest of the loop and start a new iteration
 		}
-
 	}
+
+	city := "London"
+
+	switch city {
+	case "New York":
+		fmt.Println("Selected city is New York.")
+	case "London":
+		fmt.Println("Selected city is London.")
+	case "Paris":
+		fmt.Println("Selected city is Paris.")
+	case "Tokyo", "China":
+		fmt.Println("Selected city is either Tokyo or China.")
+	default:
+		fmt.Println("The conference location is not available.")
+	}
+}
+
+func greetUsers(conferenceName string, conferenceTickets uint8, remainingTickets uint8) {
+	fmt.Printf("Welcome to %v booking application\n", conferenceName)
+	fmt.Printf("We have a total of %v tickets and %v are still available.\n",
+		conferenceTickets, remainingTickets)
+	fmt.Println("Book your tickets here")
 }

@@ -13,6 +13,8 @@ A growing set of notes and examples from my day-to-day journey learning Go. The 
   - [Arrays](#arrays)
   - [Slices](#slices)
   - [Loops](#loops)
+  - [Switch Statements](#switch-statements)
+  - [Functions](#functions)
 
 ## Getting Started
 
@@ -226,3 +228,43 @@ User validation is an important part of the booking application. The following c
 - The user's first and last name must each be at least 2 characters long.
 - The user's email address must contain an "@" symbol.
 - The number of tickets requested must be greater than 0 and less than or equal to the number of remaining tickets.
+
+### Switch Statements
+
+Use a `switch` statement to choose a branch based on a value. A `case` can match one or more values, and `default` runs when no case matches:
+
+```go
+city := "London"
+
+switch city {
+case "New York":
+	fmt.Println("Selected city is New York.")
+case "London":
+	fmt.Println("Selected city is London.")
+case "Paris":
+	fmt.Println("Selected city is Paris.")
+case "Tokyo", "China":
+	fmt.Println("Selected city is either Tokyo or China.")
+default:
+	fmt.Println("The conference location is not available.")
+}
+```
+
+### Functions
+
+Functions group reusable code and can accept input values, called parameters. In a function declaration, each parameter is followed by its type. This function accepts the conference name, total tickets, and remaining tickets, then prints a greeting without returning a value:
+
+```go
+func greetUsers(conferenceName string, conferenceTickets uint8, remainingTickets uint8) {
+	fmt.Printf("Welcome to %v booking application\n", conferenceName)
+	fmt.Printf("We have a total of %v tickets and %v are still available.\n",
+		conferenceTickets, remainingTickets)
+	fmt.Println("Book your tickets here")
+}
+```
+
+Call the function with values matching its parameters:
+
+```go
+greetUsers(conferenceName, conferenceTickets, remainingTickets)
+```
