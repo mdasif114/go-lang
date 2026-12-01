@@ -62,8 +62,18 @@ func main() {
 		isValidEmail := strings.Contains(email, "@")
 		isValidTickets := userTickets > 0 && userTickets <= remainingTickets
 
-		if !(isValidName && isValidEmail && isValidTickets) {
-			fmt.Println("Invalid input. Please check your input and try again.")
+		if !isValidName {
+			print("First name and last name must be at least 2 characters long.\n")
+			continue
+		}
+
+		if !isValidEmail {
+			print("Email address must contain '@' symbol.\n")
+			continue
+		}
+
+		if !isValidTickets {
+			print("Number of tickets must be greater than 0 and less than or equal to remaining tickets.\n")
 			continue
 		}
 
