@@ -14,51 +14,13 @@ func main() {
 	greetUsers(conferenceName, conferenceTickets, remainingTickets)
 
 	for {
-		var userName string
-		var firstName string
-		var lastName string
-		var email string
-		var userTickets uint8
+		firstName, lastName, email, userTickets, err := getUserInput()
 
-		fmt.Print("Enter your username: ")
-		_, err := fmt.Scan(&userName)
 		if err != nil {
-			fmt.Println("Error reading username:", err)
-			return
+			continue
 		}
 
-		fmt.Print("Enter your firstname: ")
-		_, err = fmt.Scan(&firstName)
-		if err != nil {
-			fmt.Println("Error reading firstname:", err)
-			return
-		}
-
-		fmt.Print("Enter your lastname: ")
-		_, err = fmt.Scan(&lastName)
-		if err != nil {
-			fmt.Println("Error reading lastname:", err)
-			return
-		}
-
-		fmt.Print("Enter your email: ")
-		_, err = fmt.Scan(&email)
-		if err != nil {
-			fmt.Println("Error reading email:", err)
-			return
-		}
-
-		fmt.Print("Enter the number of tickets you want to book:")
-		_, err = fmt.Scan(&userTickets)
-		if err != nil {
-			fmt.Println("Error reading user tickets:", err)
-			return
-		}
-
-		//User input validation
-		isValidName := len(firstName) >= 2 && len(lastName) >= 2
-		isValidEmail := strings.Contains(email, "@")
-		isValidTickets := userTickets > 0 && userTickets <= remainingTickets
+		isValidName, isValidEmail, isValidTickets := validateUserInput(firstName, lastName, email, userTickets, remainingTickets)
 
 		if !isValidName {
 			print("First name and last name must be at least 2 characters long.\n")
@@ -78,13 +40,7 @@ func main() {
 		//using if-else statement.
 		if userTickets <= remainingTickets {
 
-			remainingTickets = remainingTickets - userTickets
-
-			// Using append to add the booking to the slice
-			bookings = append(bookings, firstName+" "+lastName)
-
-			fmt.Printf("Thank you %v for booking %v tickets. You will receive a confirmation email at %v \n", firstName, userTickets, email)
-			fmt.Printf("Remaining tickets available for conferance %v is: %v `\n", conferenceName, remainingTickets)
+			bookings, remainingTickets = bookTickets(conferenceName, remainingTickets, userTickets, firstName, lastName, email, bookings)
 
 			firstNames := getFirstNames(bookings)
 			fmt.Printf("The first names of booking are: %v \n", firstNames)
@@ -100,21 +56,49 @@ func main() {
 			continue // this will skip the rest of the loop and start a new iteration
 		}
 	}
+}
 
-	city := "London"
+func greetUsers(conferenceName string, conferenceTickets int, remainingTickets uint8) {
+	fmt.Printf("Welcome to %v booking application\n", conferenceName)
+	fmt.Printf("We have a total of %v tickets and %v are still available.\n",
+		conferenceTickets, remainingTickets)
+	fmt.Println("Book your tickets here")
+}
 
-	switch city {
-	case "New York":
-		fmt.Println("Selected city is New York.")
-	case "London":
-		fmt.Println("Selected city is London.")
-	case "Paris":
-		fmt.Println("Selected city is Paris.")
-	case "Tokyo", "China":
-		fmt.Println("Selected city is either Tokyo or China.")
-	default:
-		fmt.Println("The conference location is not available.")
+func getUserInput() (string, string, string, uint8, error) {
+	var firstName string
+	var lastName string
+	var email string
+	var userTickets uint8
+
+	fmt.Print("Enter your firstname: ")
+	_, err := fmt.Scan(&firstName)
+	if err != nil {
+		fmt.Println("Error reading firstname:", err)
+		return "", "", "", 0, err
 	}
+
+	fmt.Print("Enter your lastname: ")
+	_, err = fmt.Scan(&lastName)
+	if err != nil {
+		fmt.Println("Error reading lastname:", err)
+		return "", "", "", 0, err
+	}
+
+	fmt.Print("Enter your email: ")
+	_, err = fmt.Scan(&email)
+	if err != nil {
+		fmt.Println("Error reading email:", err)
+		return "", "", "", 0, err
+	}
+
+	fmt.Print("Enter the number of tickets you want to book:")
+	_, err = fmt.Scan(&userTickets)
+	if err != nil {
+		fmt.Println("Error reading user tickets:", err)
+		return "", "", "", 0, err
+	}
+	return firstName, lastName, email, userTickets, err
 }
 
 func getFirstNames(bookings []string) []string {
@@ -126,9 +110,22 @@ func getFirstNames(bookings []string) []string {
 	return firstNames
 }
 
-func greetUsers(conferenceName string, conferenceTickets int, remainingTickets uint8) {
-	fmt.Printf("Welcome to %v booking application\n", conferenceName)
-	fmt.Printf("We have a total of %v tickets and %v are still available.\n",
-		conferenceTickets, remainingTickets)
-	fmt.Println("Book your tickets here")
+func validateUserInput(firstName string, lastName string, email string, userTickets uint8, remainingTickets uint8) (bool, bool, bool) {
+	//User input validation
+	isValidName := len(firstName) >= 2 && len(lastName) >= 2
+	isValidEmail := strings.Contains(email, "@")
+	isValidTickets := userTickets > 0 && userTickets <= remainingTickets
+
+	return isValidName, isValidEmail, isValidTickets
+}
+
+func bookTickets(conferenceName string, remainingTickets uint8, userTickets uint8, firstName string, lastName string, email string, bookings []string) ([]string, uint8) {
+	remainingTickets = remainingTickets - userTickets
+
+	// Using append to add the booking to the slice
+	bookings = append(bookings, firstName+" "+lastName)
+
+	fmt.Printf("Thank you %v for booking %v tickets. You will receive a confirmation email at %v \n", firstName, userTickets, email)
+	fmt.Printf("Remaining tickets available for conferance %v is: %v `\n", conferenceName, remainingTickets)
+	return bookings, remainingTickets
 }
