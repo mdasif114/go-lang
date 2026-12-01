@@ -10,6 +10,8 @@ A growing set of notes and examples from my day-to-day journey learning Go. The 
   - [Data Types](#data-types)
   - [Variables and Constants](#variables-and-constants)
   - [Reading Console Input](#reading-console-input)
+  - [Arrays](#arrays)
+  - [Slices](#slices)
 
 ## Getting Started
 
@@ -105,3 +107,41 @@ fmt.Scan(&userTickets)
 ```
 
 For robust input handling, check the error returned by `fmt.Scan`.
+
+### Arrays
+
+An array has a fixed length, and all its elements have the same type. Its elements are initialized to their type's zero value:
+
+```go
+var bookings [100]string
+bookings[0] = "Asif Shaik"
+```
+
+You can also initialize an array with values. The length can be inferred from the number of values:
+
+```go
+bookings := [3]string{"one", "two", "three"}
+```
+
+Unassigned string elements are empty strings, so printing the entire array includes those empty values:
+
+```text
+[Asif Shaik                                                                                                   ]
+```
+
+### Slices
+
+When the number of elements can change, use a slice. A slice is an indexed, flexible view of an underlying array; its length can grow when values are appended.
+
+Declare an empty slice and add values with `append`:
+
+```go
+var bookings []string
+bookings = append(bookings, "Asif Shaik")
+```
+
+You can also create an empty slice with a literal:
+
+```go
+bookings := []string{}
+```
