@@ -222,3 +222,7 @@ for _, booking := range bookings {
     firstNames = append(firstNames, names[0])
 }
 ```
+User validation is an important part of the booking application. The following checks are performed on user input:
+- The user's first and last name must each be at least 2 characters long.
+- The user's email address must contain an "@" symbol.
+- The number of tickets requested must be greater than 0 and less than or equal to the number of remaining tickets.

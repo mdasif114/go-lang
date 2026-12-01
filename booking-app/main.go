@@ -57,6 +57,16 @@ func main() {
 			return
 		}
 
+		//User input validation
+		isValidName := len(firstName) >= 2 && len(lastName) >= 2
+		isValidEmail := strings.Contains(email, "@")
+		isValidTickets := userTickets > 0 && userTickets <= remainingTickets
+
+		if !(isValidName && isValidEmail && isValidTickets) {
+			fmt.Println("Invalid input. Please check your input and try again.")
+			continue
+		}
+
 		//using if-else statement.
 		if userTickets <= remainingTickets {
 
