@@ -196,3 +196,29 @@ for _, booking := range bookings {
     firstNames = append(firstNames, names[0])
 }
 ```
+
+`strings.Fields` splits a string into a slice of words using whitespace as the separator. For a booking containing a first and last name, the first name is at index `0`:
+
+```go
+names := strings.Fields(booking)
+firstName := names[0]
+```
+
+You can use this inside a `range` loop to collect first names while also printing each booking's index:
+
+```go
+for index, booking := range bookings {
+    names := strings.Fields(booking)
+    firstNames = append(firstNames, names[0])
+    fmt.Printf("The index is %v and the value is %v\n", index, booking)
+}
+```
+
+If you do not need the index, use `_` to ignore it:
+
+```go
+for _, booking := range bookings {
+    names := strings.Fields(booking)
+    firstNames = append(firstNames, names[0])
+}
+```

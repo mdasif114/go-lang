@@ -66,13 +66,12 @@ func main() {
 		fmt.Printf("Remaining tickets available for conferance %v is: %v", conferenceName, remainingTickets)
 
 		firstNames := []string{}
-		for index, booking := range bookings {
-			var names = strings.Fields(booking)
+		for _, booking := range bookings {
+			var names = strings.Fields(booking) //after splitting the string using Fields, names is an array of strings. The first name is the first element of the array, which can be accessed using names[0].
 			firstNames = append(firstNames, names[0])
-			fmt.Printf("The index is %v and the value is %v \n", index, booking)
 		}
 
-		fmt.Printf("These are all our bookings %v \n", bookings)
+		fmt.Printf("The first names of booking are: %v \n", firstNames)
 
 	}
 }
