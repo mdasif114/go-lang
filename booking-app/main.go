@@ -5,13 +5,15 @@ import (
 	"strings"
 )
 
-func main() {
-	conferenceName := "Go Conference"
-	const conferenceTickets = 3
-	var remainingTickets uint8 = 3
-	var bookings []string
+const conferenceTickets = 3
 
-	greetUsers(conferenceName, conferenceTickets, remainingTickets)
+var conferenceName = "Go Conference"
+var remainingTickets uint8 = 3
+var bookings []string
+
+func main() {
+
+	greetUsers()
 
 	for {
 		firstName, lastName, email, userTickets, err := getUserInput()
@@ -40,7 +42,7 @@ func main() {
 		//using if-else statement.
 		if userTickets <= remainingTickets {
 
-			bookings, remainingTickets = bookTickets(conferenceName, remainingTickets, userTickets, firstName, lastName, email, bookings)
+			bookings, remainingTickets = bookTickets(userTickets, firstName, lastName, email, bookings)
 
 			firstNames := getFirstNames(bookings)
 			fmt.Printf("The first names of booking are: %v \n", firstNames)
@@ -58,7 +60,7 @@ func main() {
 	}
 }
 
-func greetUsers(conferenceName string, conferenceTickets int, remainingTickets uint8) {
+func greetUsers() {
 	fmt.Printf("Welcome to %v booking application\n", conferenceName)
 	fmt.Printf("We have a total of %v tickets and %v are still available.\n",
 		conferenceTickets, remainingTickets)
@@ -119,7 +121,7 @@ func validateUserInput(firstName string, lastName string, email string, userTick
 	return isValidName, isValidEmail, isValidTickets
 }
 
-func bookTickets(conferenceName string, remainingTickets uint8, userTickets uint8, firstName string, lastName string, email string, bookings []string) ([]string, uint8) {
+func bookTickets(userTickets uint8, firstName string, lastName string, email string, bookings []string) ([]string, uint8) {
 	remainingTickets = remainingTickets - userTickets
 
 	// Using append to add the booking to the slice
