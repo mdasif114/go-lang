@@ -12,6 +12,7 @@ A growing set of notes and examples from my day-to-day journey learning Go. The 
   - [Reading Console Input](#reading-console-input)
   - [Arrays](#arrays)
   - [Slices](#slices)
+  - [Loops](#loops)
 
 ## Getting Started
 
@@ -144,4 +145,54 @@ You can also create an empty slice with a literal:
 
 ```go
 bookings := []string{}
+```
+
+### Loops
+
+Go uses the `for` keyword for looping; it does not have separate `while`, `do-while`, or `for-each` loop statements. The `for` loop supports several forms.
+
+Use the traditional form with an initializer, condition, and post statement to iterate by index:
+
+```go
+for i := 0; i < len(bookings); i++ {
+    fmt.Println(bookings[i])
+}
+```
+
+Use a condition-only form when you want while-loop behavior:
+
+```go
+i := 0
+for i < len(bookings) {
+    fmt.Println(bookings[i])
+    i++
+}
+```
+
+Use `range` to iterate over a slice or array. It provides both the index and value:
+
+```go
+for index, booking := range bookings {
+    fmt.Printf("Booking %d: %s\n", index, booking)
+}
+```
+
+Use `_` to ignore the index when it is not needed. For example, `strings.Fields` splits each booking name into whitespace-separated fields, allowing the first name to be collected:
+
+```go
+var firstNames []string
+for index, booking := range bookings {
+    names := strings.Fields(booking)
+    firstNames = append(firstNames, names[0])
+    fmt.Printf("The index is %v and the value is %v\n", index, booking)
+}
+```
+
+If you do not need the index:
+
+```go
+for _, booking := range bookings {
+    names := strings.Fields(booking)
+    firstNames = append(firstNames, names[0])
+}
 ```
