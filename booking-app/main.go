@@ -86,7 +86,8 @@ func main() {
 			fmt.Printf("Thank you %v for booking %v tickets. You will receive a confirmation email at %v \n", firstName, userTickets, email)
 			fmt.Printf("Remaining tickets available for conferance %v is: %v `\n", conferenceName, remainingTickets)
 
-			printFirstNames(bookings)
+			firstNames := getFirstNames(bookings)
+			fmt.Printf("The first names of booking are: %v \n", firstNames)
 
 			// This block of code will end infinite loop when remaining tickets are 0. It will print a message and break the loop.
 			if remainingTickets == 0 {
@@ -116,13 +117,13 @@ func main() {
 	}
 }
 
-func printFirstNames(bookings []string) {
+func getFirstNames(bookings []string) []string {
 	firstNames := []string{}
 	for _, booking := range bookings {
 		var names = strings.Fields(booking) //after splitting the string using Fields, names is an array of strings. The first name is the first element of the array, which can be accessed using names[0].
 		firstNames = append(firstNames, names[0])
 	}
-	fmt.Printf("The first names of booking are: %v \n", firstNames)
+	return firstNames
 }
 
 func greetUsers(conferenceName string, conferenceTickets int, remainingTickets uint8) {
