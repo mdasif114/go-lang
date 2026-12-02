@@ -22,7 +22,7 @@ func main() {
 			continue
 		}
 
-		isValidName, isValidEmail, isValidTickets := validateUserInput(firstName, lastName, email, userTickets, remainingTickets)
+		isValidName, isValidEmail, isValidTickets := validateUserInput(firstName, lastName, email, userTickets)
 
 		if !isValidName {
 			print("First name and last name must be at least 2 characters long.\n")
@@ -42,9 +42,9 @@ func main() {
 		//using if-else statement.
 		if userTickets <= remainingTickets {
 
-			bookings, remainingTickets = bookTickets(userTickets, firstName, lastName, email, bookings)
+			remainingTickets = bookTickets(userTickets, firstName, lastName, email)
 
-			firstNames := getFirstNames(bookings)
+			firstNames := getFirstNames()
 			fmt.Printf("The first names of booking are: %v \n", firstNames)
 
 			// This block of code will end infinite loop when remaining tickets are 0. It will print a message and break the loop.
@@ -103,7 +103,7 @@ func getUserInput() (string, string, string, uint8, error) {
 	return firstName, lastName, email, userTickets, err
 }
 
-func getFirstNames(bookings []string) []string {
+func getFirstNames() []string {
 	firstNames := []string{}
 	for _, booking := range bookings {
 		var names = strings.Fields(booking) //after splitting the string using Fields, names is an array of strings. The first name is the first element of the array, which can be accessed using names[0].
@@ -112,7 +112,7 @@ func getFirstNames(bookings []string) []string {
 	return firstNames
 }
 
-func validateUserInput(firstName string, lastName string, email string, userTickets uint8, remainingTickets uint8) (bool, bool, bool) {
+func validateUserInput(firstName string, lastName string, email string, userTickets uint8) (bool, bool, bool) {
 	//User input validation
 	isValidName := len(firstName) >= 2 && len(lastName) >= 2
 	isValidEmail := strings.Contains(email, "@")
@@ -121,7 +121,7 @@ func validateUserInput(firstName string, lastName string, email string, userTick
 	return isValidName, isValidEmail, isValidTickets
 }
 
-func bookTickets(userTickets uint8, firstName string, lastName string, email string, bookings []string) ([]string, uint8) {
+func bookTickets(userTickets uint8, firstName string, lastName string, email string) uint8 {
 	remainingTickets = remainingTickets - userTickets
 
 	// Using append to add the booking to the slice
@@ -129,5 +129,5 @@ func bookTickets(userTickets uint8, firstName string, lastName string, email str
 
 	fmt.Printf("Thank you %v for booking %v tickets. You will receive a confirmation email at %v \n", firstName, userTickets, email)
 	fmt.Printf("Remaining tickets available for conferance %v is: %v `\n", conferenceName, remainingTickets)
-	return bookings, remainingTickets
+	return remainingTickets
 }
