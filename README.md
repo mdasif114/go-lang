@@ -16,6 +16,8 @@ A growing set of notes and examples from my day-to-day journey learning Go. The 
   - [Switch Statements](#switch-statements)
   - [Functions](#functions)
   - [Packages and Files](#packages-and-files)
+  - [Maps](#maps)
+  - [Structs](#structs)
 
 ## Getting Started
 
@@ -299,4 +301,54 @@ Run the app from the module directory so Go builds the main package and its impo
 ```sh
 cd booking-app
 go run .
+```
+
+### Maps
+
+A map associates unique keys with values. Maps are useful when a value needs to be looked up by a key:
+
+```go
+userData := make(map[string]string)
+userData["firstName"] = firstName
+userData["lastName"] = lastName
+userData["email"] = email
+```
+
+The map above stores strings, so a numeric ticket count such as `userTickets` would need to be converted before it could be stored in this map. Go's `strconv` package provides conversion functions such as `strconv.FormatUint`.
+
+### Structs
+
+A struct groups related fields, which can have different types. The booking app uses a `UserData` struct to keep each customer's names, email, and ticket count together:
+
+```go
+type UserData struct {
+    firstName   string
+    lastName    string
+    email       string
+    userTickets uint8
+}
+```
+
+The app stores bookings in a slice of these structs. `make([]UserData, 0)` creates an initially empty slice, and each validated booking is appended:
+
+```go
+var bookings = make([]UserData, 0)
+
+userData := UserData{
+    firstName:   firstName,
+    lastName:    lastName,
+    email:       email,
+    userTickets: userTickets,
+}
+bookings = append(bookings, userData)
+```
+
+Fields that start with lowercase letters can be accessed within the `main` package, where `UserData` and the booking logic are defined. Use uppercase field names if other packages need to access them.
+
+Since each booking stores its first name directly, the app can collect first names without splitting a combined name string:
+
+```go
+for _, booking := range bookings {
+    firstNames = append(firstNames, booking.firstName)
+}
 ```

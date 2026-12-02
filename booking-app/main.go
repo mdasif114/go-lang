@@ -3,14 +3,20 @@ package main
 import (
 	"booking-app/utils"
 	"fmt"
-	"strings"
 )
 
 const conferenceTickets = 3
 
 var conferenceName = "Go Conference"
 var remainingTickets uint8 = 3
-var bookings []string
+var bookings = make([]UserData, 0)
+
+type UserData struct {
+	firstName   string
+	lastName    string
+	email       string
+	userTickets uint8
+}
 
 func main() {
 
@@ -64,8 +70,7 @@ func main() {
 func getFirstNames() []string {
 	firstNames := []string{}
 	for _, booking := range bookings {
-		var names = strings.Fields(booking) //after splitting the string using Fields, names is an array of strings. The first name is the first element of the array, which can be accessed using names[0].
-		firstNames = append(firstNames, names[0])
+		firstNames = append(firstNames, booking.firstName)
 	}
 	return firstNames
 }
@@ -73,8 +78,23 @@ func getFirstNames() []string {
 func bookTickets(userTickets uint8, firstName string, lastName string, email string) uint8 {
 	remainingTickets = remainingTickets - userTickets
 
+	// Create a map to store user data
+	/*var userData = make(map[string]string) // make is use to create an empty map.
+	userData["firstName"] = firstName
+	userData["lastName"] = lastName
+	userData["email"] = email
+	userData["userTickets"] = strconv.FormatUint(uint64(userTickets), 10)*/
+
+	// Create a struct to store user data instead
+	var userData = UserData{
+		firstName:   firstName,
+		lastName:    lastName,
+		email:       email,
+		userTickets: userTickets,
+	}
 	// Using append to add the booking to the slice
-	bookings = append(bookings, firstName+" "+lastName)
+	bookings = append(bookings, userData)
+	fmt.Printf("List of bookings is: %v \n", bookings)
 
 	fmt.Printf("Thank you %v for booking %v tickets. You will receive a confirmation email at %v \n", firstName, userTickets, email)
 	fmt.Printf("Remaining tickets available for conferance %v is: %v `\n", conferenceName, remainingTickets)
