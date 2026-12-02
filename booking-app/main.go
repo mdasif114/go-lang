@@ -1,6 +1,7 @@
 package main
 
 import (
+	"booking-app/utils"
 	"fmt"
 	"strings"
 )
@@ -13,16 +14,16 @@ var bookings []string
 
 func main() {
 
-	greetUsers()
+	utils.GreetUsers(conferenceName, conferenceTickets, remainingTickets)
 
 	for {
-		firstName, lastName, email, userTickets, err := getUserInput()
+		firstName, lastName, email, userTickets, err := utils.GetUserInput()
 
 		if err != nil {
 			continue
 		}
 
-		isValidName, isValidEmail, isValidTickets := validateUserInput(firstName, lastName, email, userTickets)
+		isValidName, isValidEmail, isValidTickets := utils.ValidateUserInput(firstName, lastName, email, userTickets, remainingTickets)
 
 		if !isValidName {
 			print("First name and last name must be at least 2 characters long.\n")
@@ -60,49 +61,6 @@ func main() {
 	}
 }
 
-func greetUsers() {
-	fmt.Printf("Welcome to %v booking application\n", conferenceName)
-	fmt.Printf("We have a total of %v tickets and %v are still available.\n",
-		conferenceTickets, remainingTickets)
-	fmt.Println("Book your tickets here")
-}
-
-func getUserInput() (string, string, string, uint8, error) {
-	var firstName string
-	var lastName string
-	var email string
-	var userTickets uint8
-
-	fmt.Print("Enter your firstname: ")
-	_, err := fmt.Scan(&firstName)
-	if err != nil {
-		fmt.Println("Error reading firstname:", err)
-		return "", "", "", 0, err
-	}
-
-	fmt.Print("Enter your lastname: ")
-	_, err = fmt.Scan(&lastName)
-	if err != nil {
-		fmt.Println("Error reading lastname:", err)
-		return "", "", "", 0, err
-	}
-
-	fmt.Print("Enter your email: ")
-	_, err = fmt.Scan(&email)
-	if err != nil {
-		fmt.Println("Error reading email:", err)
-		return "", "", "", 0, err
-	}
-
-	fmt.Print("Enter the number of tickets you want to book:")
-	_, err = fmt.Scan(&userTickets)
-	if err != nil {
-		fmt.Println("Error reading user tickets:", err)
-		return "", "", "", 0, err
-	}
-	return firstName, lastName, email, userTickets, err
-}
-
 func getFirstNames() []string {
 	firstNames := []string{}
 	for _, booking := range bookings {
@@ -110,15 +68,6 @@ func getFirstNames() []string {
 		firstNames = append(firstNames, names[0])
 	}
 	return firstNames
-}
-
-func validateUserInput(firstName string, lastName string, email string, userTickets uint8) (bool, bool, bool) {
-	//User input validation
-	isValidName := len(firstName) >= 2 && len(lastName) >= 2
-	isValidEmail := strings.Contains(email, "@")
-	isValidTickets := userTickets > 0 && userTickets <= remainingTickets
-
-	return isValidName, isValidEmail, isValidTickets
 }
 
 func bookTickets(userTickets uint8, firstName string, lastName string, email string) uint8 {

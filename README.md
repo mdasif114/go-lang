@@ -15,6 +15,7 @@ A growing set of notes and examples from my day-to-day journey learning Go. The 
   - [Loops](#loops)
   - [Switch Statements](#switch-statements)
   - [Functions](#functions)
+  - [Packages and Files](#packages-and-files)
 
 ## Getting Started
 
@@ -24,6 +25,7 @@ Run the booking app from its module directory:
 cd booking-app
 go run .
 ```
+
 
 ## Learning Notes
 
@@ -267,4 +269,34 @@ Call the function with values matching its parameters:
 
 ```go
 greetUsers(conferenceName, conferenceTickets, remainingTickets)
+```
+
+### Packages and Files
+
+The booking app separates its entry point from reusable helpers:
+
+```text
+booking-app/
+├── go.mod
+├── main.go
+└── utils/
+    └── utils.go
+```
+
+Each Go file starts with a package declaration. Files in the same directory and package can use one another's declarations directly. A different package lives in its own directory and is imported using its module path. In this app, `main.go` imports `booking-app/utils` and calls the exported helpers:
+
+```go
+utils.GreetUsers(conferenceName, conferenceTickets, remainingTickets)
+firstName, lastName, email, userTickets, err := utils.GetUserInput()
+isValidName, isValidEmail, isValidTickets :=
+    utils.ValidateUserInput(firstName, lastName, email, userTickets, remainingTickets)
+```
+
+Identifiers that begin with an uppercase letter are exported and can be used by other packages; lowercase identifiers are unexported. The `utils` package contains `GreetUsers`, `GetUserInput`, and `ValidateUserInput`.
+
+Run the app from the module directory so Go builds the main package and its imported helper package:
+
+```sh
+cd booking-app
+go run .
 ```
