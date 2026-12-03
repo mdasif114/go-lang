@@ -20,6 +20,7 @@ A growing set of notes and examples from my day-to-day journey learning Go. The 
   - [Structs](#structs)
   - [Formatting Ticket Messages](#formatting-ticket-messages)
   - [Simulating Ticket Delivery](#simulating-ticket-delivery)
+  - [Concurrency with Goroutines](#concurrency-with-goroutines)
 
 ## Getting Started
 
@@ -366,7 +367,14 @@ fmt.Println(ticketMessage)
 
 ### Simulating Ticket Delivery
 
-The booking app's `sendTicket` function uses `time.Sleep` to simulate a 10-second delivery delay, then prints the ticket details and destination email. This is only a console simulation, not an actual email send:
+The booking app's `sendTicket` function uses `time.Sleep` to simulate a 10-second delivery delay, then prints the ticket details and destination email. This is only a console simulation, not an actual email send. The function is launched as a goroutine, so the booking loop can continue while delivery is simulated:
+
+```go
+wg.Add(1)
+go sendTicket(userTickets, firstName, lastName, email)
+```
+
+The delivery function formats and prints the ticket:
 
 ```go
 time.Sleep(10 * time.Second)
@@ -374,4 +382,23 @@ ticketMessage := fmt.Sprintf("%v tickets for %v %v\n", userTickets, firstName, l
 fmt.Printf("Sending ticket:\n %v \nto email address %v\n", ticketMessage, email)
 ```
 
-Because `bookTickets` calls `sendTicket` directly, this delay happens synchronously before the booking loop continues.
+### Concurrency with Goroutines
+
+Calling a function with the `go` keyword starts it in a goroutine, allowing the main booking flow to continue without waiting for the simulated ticket delivery to finish. A goroutine does not keep the program alive after `main` returns, so this app uses a `sync.WaitGroup` to wait for outstanding deliveries.
+
+The wait group counter is incremented before starting each goroutine. `sendTicket` calls `Done` when its work is complete, and `main` calls `Wait` after the booking loop:
+
+```go
+var wg sync.WaitGroup
+
+wg.Add(1)
+go sendTicket(userTickets, firstName, lastName, email)
+
+// At the end of sendTicket:
+wg.Done()
+
+// After the booking loop:
+wg.Wait()
+```
+
+`Add` increments the counter, `Done` decrements it, and `Wait` blocks until the counter returns to zero. This ensures all ticket-delivery goroutines finish before the program exits.

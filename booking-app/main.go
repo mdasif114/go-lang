@@ -3,6 +3,7 @@ package main
 import (
 	"booking-app/utils"
 	"fmt"
+	"sync"
 	"time"
 )
 
@@ -18,6 +19,8 @@ type UserData struct {
 	email       string
 	userTickets uint8
 }
+
+var wg sync.WaitGroup
 
 func main() {
 
@@ -52,7 +55,8 @@ func main() {
 
 			bookTickets(userTickets, firstName, lastName, email)
 
-			sendTicket(userTickets, firstName, lastName, email)
+			wg.Add(1) // this will increment the counter of the waitgroup by 1
+			go sendTicket(userTickets, firstName, lastName, email)
 
 			firstNames := getFirstNames()
 			fmt.Printf("The first names of booking are: %v \n", firstNames)
@@ -68,6 +72,7 @@ func main() {
 			continue // this will skip the rest of the loop and start a new iteration
 		}
 	}
+	wg.Wait() // this will wait for all the goroutines to finish before exiting the program
 }
 
 func getFirstNames() []string {
@@ -109,4 +114,5 @@ func sendTicket(userTickets uint8, firstName string, lastName string, email stri
 	fmt.Println("================================")
 	fmt.Printf("Sending ticket:\n %v \nto email address %v\n", ticketMessage, email)
 	fmt.Println("================================")
+	wg.Done() // this will decrement the counter of the waitgroup by 1
 }
