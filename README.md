@@ -18,6 +18,8 @@ A growing set of notes and examples from my day-to-day journey learning Go. The 
   - [Packages and Files](#packages-and-files)
   - [Maps](#maps)
   - [Structs](#structs)
+  - [Formatting Ticket Messages](#formatting-ticket-messages)
+  - [Simulating Ticket Delivery](#simulating-ticket-delivery)
 
 ## Getting Started
 
@@ -352,3 +354,24 @@ for _, booking := range bookings {
     firstNames = append(firstNames, booking.firstName)
 }
 ```
+
+### Formatting Ticket Messages
+
+`fmt.Printf` formats and writes output directly. `fmt.Sprintf` formats text and returns it as a string, which can be stored or passed elsewhere:
+
+```go
+ticketMessage := fmt.Sprintf("%v tickets for %v %v\n", userTickets, firstName, lastName)
+fmt.Println(ticketMessage)
+```
+
+### Simulating Ticket Delivery
+
+The booking app's `sendTicket` function uses `time.Sleep` to simulate a 10-second delivery delay, then prints the ticket details and destination email. This is only a console simulation, not an actual email send:
+
+```go
+time.Sleep(10 * time.Second)
+ticketMessage := fmt.Sprintf("%v tickets for %v %v\n", userTickets, firstName, lastName)
+fmt.Printf("Sending ticket:\n %v \nto email address %v\n", ticketMessage, email)
+```
+
+Because `bookTickets` calls `sendTicket` directly, this delay happens synchronously before the booking loop continues.

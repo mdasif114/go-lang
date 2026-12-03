@@ -3,6 +3,7 @@ package main
 import (
 	"booking-app/utils"
 	"fmt"
+	"time"
 )
 
 const conferenceTickets = 3
@@ -98,5 +99,14 @@ func bookTickets(userTickets uint8, firstName string, lastName string, email str
 
 	fmt.Printf("Thank you %v for booking %v tickets. You will receive a confirmation email at %v \n", firstName, userTickets, email)
 	fmt.Printf("Remaining tickets available for conferance %v is: %v `\n", conferenceName, remainingTickets)
+	sendTicket(userTickets, firstName, lastName, email)
 	return remainingTickets
+}
+
+func sendTicket(userTickets uint8, firstName string, lastName string, email string) {
+	time.Sleep(10 * time.Second) // this will hold the execution of the program for 10 seconds to simulate sending an email
+	var ticketMessage = fmt.Sprintf("%v tickets for %v %v \n", userTickets, firstName, lastName)
+	fmt.Println("================================")
+	fmt.Printf("Sending ticket:\n %v \nto email address %v\n", ticketMessage, email)
+	fmt.Println("================================")
 }
