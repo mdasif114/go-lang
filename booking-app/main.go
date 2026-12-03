@@ -50,7 +50,9 @@ func main() {
 		//using if-else statement.
 		if userTickets <= remainingTickets {
 
-			remainingTickets = bookTickets(userTickets, firstName, lastName, email)
+			bookTickets(userTickets, firstName, lastName, email)
+
+			sendTicket(userTickets, firstName, lastName, email)
 
 			firstNames := getFirstNames()
 			fmt.Printf("The first names of booking are: %v \n", firstNames)
@@ -76,7 +78,7 @@ func getFirstNames() []string {
 	return firstNames
 }
 
-func bookTickets(userTickets uint8, firstName string, lastName string, email string) uint8 {
+func bookTickets(userTickets uint8, firstName string, lastName string, email string) {
 	remainingTickets = remainingTickets - userTickets
 
 	// Create a map to store user data
@@ -99,8 +101,6 @@ func bookTickets(userTickets uint8, firstName string, lastName string, email str
 
 	fmt.Printf("Thank you %v for booking %v tickets. You will receive a confirmation email at %v \n", firstName, userTickets, email)
 	fmt.Printf("Remaining tickets available for conferance %v is: %v `\n", conferenceName, remainingTickets)
-	sendTicket(userTickets, firstName, lastName, email)
-	return remainingTickets
 }
 
 func sendTicket(userTickets uint8, firstName string, lastName string, email string) {
